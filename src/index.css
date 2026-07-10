@@ -1,0 +1,373 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", monospace;
+
+  --color-game-bg: #0c0a14;
+  --color-game-surface: #151222;
+  --color-game-panel: #1a1628;
+  --color-game-border: #3b2d5c;
+  --color-rivals-gold: #f5c518;
+  --color-rivals-gold-bright: #fde047;
+  --color-rivals-purple: #9333ea;
+  --color-rivals-purple-dim: #6b21a8;
+  --color-rivals-red: #e11d48;
+  --color-text-primary: #f8fafc;
+  --color-text-muted: #a89fc4;
+  --color-text-subtle: #6b6280;
+
+  --color-neon-cyan: #38bdf8;
+  --color-neon-purple: #9333ea;
+  --color-neon-pink: #e11d48;
+  --color-neon-gold: #f5c518;
+  --color-neon-lime: #a3e635;
+  --color-neon-orange: #f97316;
+  --color-ice-neon: #f5c518;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    font-family: var(--font-display);
+    background-color: var(--color-game-bg);
+    background-image:
+      radial-gradient(ellipse at 15% 0%, rgba(147, 51, 234, 0.14) 0%, transparent 50%),
+      radial-gradient(ellipse at 85% 100%, rgba(245, 197, 24, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 40%, rgba(26, 22, 40, 0.8) 0%, transparent 70%);
+    color: var(--color-text-primary);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    min-height: 100svh;
+    width: 100%;
+  }
+}
+
+@layer utilities {
+  .screen-shell {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2rem);
+  }
+
+  .safe-pt {
+    padding-top: max(1rem, env(safe-area-inset-top, 0px));
+  }
+
+  .safe-pb {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  }
+
+  .scrollbar-rivals {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(245, 197, 24, 0.35) transparent;
+  }
+
+  .scrollbar-rivals::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .scrollbar-rivals::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-rivals::-webkit-scrollbar-thumb {
+    background: rgba(245, 197, 24, 0.35);
+    border-radius: 999px;
+  }
+
+  .cards-track {
+    display: flex;
+    gap: clamp(1rem, 3vw, 1.5rem);
+    width: max-content;
+    margin-inline: auto;
+    padding-inline: clamp(0.25rem, 2vw, 0.5rem);
+    padding-block: 0.5rem 1rem;
+  }
+
+  @media (min-width: 1280px) {
+    .cards-track {
+      width: 100%;
+      max-width: 100%;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  }
+  .text-glow-gold {
+    text-shadow:
+      0 0 12px rgba(245, 197, 24, 0.6),
+      0 0 32px rgba(245, 197, 24, 0.3);
+  }
+
+  .text-glow-purple {
+    text-shadow:
+      0 0 12px rgba(147, 51, 234, 0.5),
+      0 0 28px rgba(147, 51, 234, 0.25);
+  }
+
+  .text-glow-ice,
+  .text-glow-cyan {
+    text-shadow:
+      0 0 12px rgba(245, 197, 24, 0.5),
+      0 0 28px rgba(245, 197, 24, 0.25);
+  }
+
+  .text-rivals-title {
+    color: #ffffff;
+    font-style: italic;
+    text-shadow:
+      0 2px 6px rgba(0, 0, 0, 0.9),
+      0 4px 24px rgba(0, 0, 0, 0.65),
+      0 0 32px rgba(174, 198, 207, 0.22);
+  }
+
+  .icon-glow-gold {
+    color: #f5c518;
+    filter:
+      drop-shadow(0 0 12px rgba(245, 197, 24, 0.6))
+      drop-shadow(0 0 32px rgba(245, 197, 24, 0.3));
+  }
+
+  .home-text-shadow {
+    text-shadow:
+      0 1px 3px rgba(0, 0, 0, 0.85),
+      0 2px 14px rgba(0, 0, 0, 0.55);
+  }
+
+  .home-title-shadow {
+    color: #ffffff;
+    text-shadow:
+      0 2px 6px rgba(0, 0, 0, 0.9),
+      0 4px 24px rgba(0, 0, 0, 0.65),
+      0 0 32px rgba(245, 197, 24, 0.25);
+  }
+
+  .text-sci-title {
+    color: #f8fafc;
+    font-style: italic;
+    text-shadow:
+      0 0 24px rgba(245, 197, 24, 0.35),
+      2px 2px 0 rgba(147, 51, 234, 0.4);
+  }
+
+  .box-glow-gold {
+    box-shadow:
+      0 0 24px rgba(245, 197, 24, 0.35),
+      inset 0 0 28px rgba(245, 197, 24, 0.08);
+  }
+
+  .box-glow-ice,
+  .box-glow-cyan {
+    box-shadow:
+      0 0 24px rgba(245, 197, 24, 0.35),
+      inset 0 0 28px rgba(245, 197, 24, 0.08);
+  }
+
+  .box-glow-purple {
+    box-shadow:
+      0 0 20px rgba(147, 51, 234, 0.35),
+      inset 0 0 24px rgba(147, 51, 234, 0.08);
+  }
+
+  .scanlines {
+    background-image: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.08) 2px,
+      rgba(0, 0, 0, 0.08) 4px
+    );
+    pointer-events: none;
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(147, 51, 234, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245, 197, 24, 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .rivals-ambient,
+  .sci-ambient {
+    background-image:
+      radial-gradient(ellipse at 25% 15%, rgba(174, 198, 207, 0.08) 0%, transparent 45%),
+      radial-gradient(ellipse at 75% 85%, rgba(245, 197, 24, 0.08) 0%, transparent 50%);
+  }
+
+  .card-sci,
+  .card-rivals {
+    background: rgba(26, 22, 40, 0.55);
+    border: 1px solid rgba(147, 51, 234, 0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition:
+      background 0.35s ease,
+      border-color 0.35s ease,
+      box-shadow 0.35s ease;
+  }
+
+  .group:hover .card-sci,
+  .card-sci:hover,
+  .group:hover .card-rivals,
+  .card-rivals:hover {
+    background: rgba(26, 22, 40, 0.82);
+    border-color: rgba(245, 197, 24, 0.35);
+    box-shadow:
+      inset 0 0 50px rgba(245, 197, 24, 0.1),
+      inset 0 1px 0 rgba(245, 197, 24, 0.2),
+      0 0 28px rgba(245, 197, 24, 0.12);
+  }
+
+  .card-sci-inner-glow,
+  .card-rivals-inner-glow {
+    opacity: 0;
+    background: radial-gradient(
+      ellipse at 50% 70%,
+      rgba(245, 197, 24, 0.18) 0%,
+      rgba(147, 51, 234, 0.06) 40%,
+      transparent 70%
+    );
+    transition: opacity 0.35s ease;
+  }
+
+  .group:hover .card-sci-inner-glow,
+  .group:hover .card-rivals-inner-glow {
+    opacity: 1;
+  }
+
+  .panel-sci,
+  .panel-rivals {
+    background: rgba(26, 22, 40, 0.7);
+    border: 1px solid rgba(147, 51, 234, 0.2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .rivals-block {
+    transform-origin: center center;
+  }
+
+  .rivals-block-inner {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow:
+      inset 0 0 30px rgba(174, 198, 207, 0.05),
+      0 0 24px rgba(0, 0, 0, 0.35);
+  }
+
+  .rivals-action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.85rem 1.25rem;
+    font-size: clamp(0.65rem, 2vw, 0.75rem);
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-align: center;
+    transition: all 0.25s ease;
+    transform: skewX(-6deg);
+    min-height: 2.75rem;
+  }
+
+  @media (min-width: 640px) {
+    .rivals-action-btn {
+      padding: 0.85rem 1.5rem;
+      letter-spacing: 0.2em;
+    }
+  }
+
+  .rivals-action-btn--outline {
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    color: #ffffff;
+  }
+
+  .rivals-action-btn--outline:hover {
+    background: rgba(174, 198, 207, 0.12);
+    border-color: #aec6cf;
+    box-shadow: 0 0 24px rgba(174, 198, 207, 0.35);
+  }
+
+  .rivals-action-btn--cyan {
+    background: #f8fafc;
+    border: 2px solid #f8fafc;
+    color: #0c0a14;
+  }
+
+  .rivals-action-btn--cyan:hover {
+    background: #fde047;
+    border-color: #f5c518;
+    box-shadow: 0 0 24px rgba(245, 197, 24, 0.45);
+  }
+
+  .rivals-action-btn--gold {
+    background: #f5c518;
+    border: 2px solid #fde047;
+    color: #0c0a14;
+    box-shadow: 0 0 20px rgba(245, 197, 24, 0.35);
+  }
+
+  .rivals-action-btn--gold:hover {
+    background: #fde047;
+    box-shadow: 0 0 32px rgba(245, 197, 24, 0.55);
+  }
+
+  .burn-fire-layer {
+    background: linear-gradient(
+      0deg,
+      transparent 0%,
+      rgba(255, 106, 0, 0.9) 25%,
+      rgba(255, 45, 0, 0.85) 50%,
+      rgba(255, 230, 0, 0.6) 75%,
+      transparent 100%
+    );
+    filter: blur(2px);
+    transform-origin: bottom center;
+  }
+
+  .burn-fire-core {
+    background: linear-gradient(
+      0deg,
+      transparent 0%,
+      #ff2d00 30%,
+      #f5c518 60%,
+      transparent 100%
+    );
+    filter: blur(4px);
+    mix-blend-mode: screen;
+    transform-origin: bottom center;
+  }
+
+  .burn-smoke {
+    background: radial-gradient(
+      ellipse at 50% 60%,
+      rgba(40, 40, 40, 0.8) 0%,
+      rgba(20, 20, 20, 0.4) 40%,
+      transparent 70%
+    );
+  }
+
+  .bg-ash-particle {
+    background: linear-gradient(135deg, #555, #222);
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+  }
+}
